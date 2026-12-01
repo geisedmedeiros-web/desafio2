@@ -68,11 +68,48 @@ O projeto foi desenvolvido com tecnologias web nativas, sem frameworks ou depend
 
 ## Como executar
 
-1. Baixe o repositório pelo GitHub em **Code → Download ZIP**, ou utilize uma cópia local do projeto.
-2. Extraia os arquivos, caso tenha baixado o ZIP.
-3. Abra o arquivo `index.html` em seu navegador.
+O projeto utiliza HTML, CSS e JavaScript puro, permitindo sua execução diretamente no navegador, sem a necessidade de instalar dependências.
 
-> Não é necessário instalar dependências, utilizar npm ou configurar um servidor. Se preferir, execute o projeto com a extensão **Live Server** no Visual Studio Code.
+### 1. Clone o repositório
+
+Certifique-se de que o Git esteja instalado em sua máquina. Em seguida, execute:
+
+```bash
+git clone https://github.com/USUARIO/desafio2.git
+```
+
+Acesse a pasta do projeto:
+
+```bash
+cd desafio2
+```
+
+Abra o projeto no Visual Studio Code:
+
+```bash
+code .
+```
+
+### 2. Execute o projeto
+
+**Opção A — Diretamente no navegador**
+
+- Localize o arquivo `index.html`.
+- Abra-o no navegador de sua preferência.
+
+**Opção B — Live Server (recomendado)**
+
+- Instale a extensão **Live Server** no Visual Studio Code.
+- Clique com o botão direito sobre o arquivo `index.html`.
+- Selecione **Open with Live Server**.
+
+A aplicação será aberta automaticamente no navegador, com atualização em tempo real ao salvar alterações nos arquivos.
+
+> [!TIP]
+> Caso não tenha o Git instalado, você também pode baixar o projeto pelo GitHub em **Code → Download ZIP** e extrair os arquivos.
+
+> [!NOTE]
+> Não é necessário instalar o Node.js, utilizar npm ou configurar um banco de dados.
 
 ### Como testar
 
