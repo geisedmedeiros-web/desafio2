@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="assets/ilustracao.svg" width="240" alt="Ilustração de estudante do Programa Trilhas Inova">
 
   <h1>Formulário de Inscrição</h1>
   <p><strong>Programa Trilhas Inova · Desafio 02</strong></p>
