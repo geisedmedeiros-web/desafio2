@@ -1,0 +1,459 @@
+/* =========================================================
+   Fonte Poppins salva no projeto (funciona sem internet)
+   Licença: assets/fonts/OFL.txt
+   ========================================================= */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/poppins-600.woff2") format("woff2");
+}
+
+/* =========================================================
+   Variáveis — valores tirados do Style Guide do Figma
+   ========================================================= */
+:root {
+  /* Brand */
+  --brand-laranja-claro: #f67841;
+  --brand-laranja: #f3541c;
+  --brand-laranja-escuro: #e43a12;
+  --brand-azul: #2135a6;
+
+  /* Text */
+  --texto-primario: #292524;
+  --texto-secundario: #57534e;
+  --texto-terciario: #8f8881;
+
+  /* Surface */
+  --superficie-primaria: #ffffff;
+  --superficie-secundaria: #fee7d6;
+  --superficie-desabilitada: #e7e5e4;
+
+  /* Stroke */
+  --borda-padrao: #d6d3d1;
+
+  /* Feedback */
+  --erro: #dc2626;
+
+  --fonte: "Poppins", sans-serif;
+  --raio: 8px;
+  --transicao: 0.2s ease;
+}
+
+/* =========================================================
+   Reset
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fonte);
+  color: var(--texto-primario);
+  background-color: var(--superficie-primaria);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================================
+   Layout em duas colunas (656px + restante)
+   ========================================================= */
+.pagina {
+  display: grid;
+  grid-template-columns: 656px 1fr;
+  min-height: 100vh;
+}
+
+.area-formulario {
+  padding: 64px;
+}
+
+/* o lado azul fica fixo enquanto o formulário rola */
+.area-ilustracao {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 71px;
+  padding: 78px 32px 32px; /* deixa o conjunto na mesma altura do Figma */
+  background-color: var(--brand-azul);
+}
+
+.area-ilustracao__imagem {
+  width: 500px;
+  margin-right: 12px; /* posição exata do Figma (x = 712) */
+}
+
+.area-ilustracao__logo {
+  width: 212px;
+  margin-left: 36px; /* posição exata do Figma (x = 880) */
+}
+
+/* =========================================================
+   Formulário
+   ========================================================= */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  max-width: 528px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cabecalho__titulo {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+  color: var(--texto-primario);
+}
+
+.cabecalho__texto {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--texto-secundario);
+}
+
+/* ---------- Seção ---------- */
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: none;
+}
+
+.secao__titulo {
+  float: left; /* faz o gap do flex valer também para a legend */
+  width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--texto-primario);
+}
+
+/* ---------- Campo (label + input + erro) ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo__rotulo {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--texto-secundario);
+}
+
+.campo__entrada {
+  width: 100%;
+  height: 48px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--texto-primario);
+  background-color: var(--superficie-primaria);
+  border: 1px solid var(--borda-padrao);
+  border-radius: var(--raio);
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.campo__entrada::placeholder {
+  color: var(--texto-terciario);
+}
+
+.campo__entrada:hover {
+  border-color: var(--texto-terciario);
+}
+
+.campo__entrada:focus {
+  outline: none;
+  border-color: var(--brand-laranja);
+  box-shadow: 0 0 0 3px var(--superficie-secundaria);
+}
+
+/* select com a seta (triângulo) do design */
+.campo__entrada--select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 8h14l-7 8z' fill='%238f8881'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 24px;
+}
+
+.campo__entrada--select:invalid {
+  color: var(--texto-terciario);
+}
+
+/* data vazia fica com a cor de placeholder */
+/* data ainda não escolhida (classe colocada pelo JavaScript) */
+.campo__entrada--vazio {
+  color: var(--texto-terciario);
+}
+
+/* ---------- Estado de erro (igual ao campo E-mail do Figma) ---------- */
+.campo--invalido .campo__entrada {
+  border: 2px solid var(--erro);
+  padding: 11px 15px; /* compensa a borda mais grossa */
+}
+
+.campo--invalido .campo__entrada:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.campo__erro {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--erro);
+}
+
+.campo__erro:empty {
+  display: none;
+}
+
+/* ---------- Checkbox de termos ---------- */
+.termos {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.termos__entrada {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.termos__caixa {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.termos__caixa::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid var(--borda-padrao);
+  border-radius: 5px;
+  background-color: var(--superficie-primaria);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.termos:hover .termos__caixa::before {
+  border-color: var(--texto-terciario);
+}
+
+.termos__entrada:checked + .termos__caixa::before {
+  border-color: var(--brand-laranja-escuro);
+  background-color: var(--brand-laranja-escuro);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+}
+
+.termos__entrada:focus-visible + .termos__caixa::before {
+  box-shadow: 0 0 0 3px var(--superficie-secundaria);
+  border-color: var(--brand-laranja);
+}
+
+.termos__texto {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--texto-secundario);
+}
+
+.link {
+  font-weight: 500;
+  color: var(--brand-laranja-escuro);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Botões ---------- */
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.botao {
+  height: 48px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--brand-laranja-claro);
+  outline-offset: 2px;
+}
+
+.botao--primario {
+  color: var(--superficie-primaria);
+  background-color: var(--brand-laranja-escuro);
+  border: 1px solid var(--brand-laranja-escuro);
+}
+
+.botao--primario:hover {
+  background-color: var(--brand-laranja);
+  border-color: var(--brand-laranja);
+}
+
+.botao--secundario {
+  color: var(--brand-laranja-escuro);
+  background-color: var(--superficie-primaria);
+  border: 1px solid var(--brand-laranja-escuro);
+}
+
+.botao--secundario:hover {
+  background-color: var(--superficie-secundaria);
+}
+
+/* ---------- Mensagem geral após o envio ---------- */
+.mensagem {
+  margin-top: -24px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  border-radius: var(--raio);
+}
+
+.mensagem--sucesso {
+  color: #166534;
+  background-color: #dcfce7;
+}
+
+.mensagem--erro {
+  color: var(--erro);
+  background-color: #fee2e2;
+}
+
+/* =========================================================
+   Responsividade
+   ========================================================= */
+
+/* telas um pouco menores: ilustração diminui junto com a coluna */
+@media (max-width: 1100px) {
+  .pagina {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .area-formulario {
+    padding: 48px;
+  }
+
+  .area-ilustracao {
+    padding: 32px;
+  }
+
+  .area-ilustracao__imagem {
+    width: 100%;
+    max-width: 400px;
+    margin-right: 0;
+  }
+
+  .area-ilustracao__logo {
+    margin-left: 0;
+  }
+}
+
+/* tablet e celular: ilustração vai para o topo e o formulário fica embaixo */
+@media (max-width: 768px) {
+  .pagina {
+    grid-template-columns: 1fr;
+  }
+
+  .area-ilustracao {
+    position: static;
+    order: -1;
+    height: auto;
+    gap: 24px;
+    padding: 32px 24px;
+  }
+
+  .area-ilustracao__imagem {
+    max-width: 240px;
+  }
+
+  .area-ilustracao__logo {
+    width: 170px;
+  }
+
+  .area-formulario {
+    padding: 40px 24px 56px;
+  }
+
+  .formulario {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .area-formulario {
+    padding: 32px 16px 48px;
+  }
+
+  .formulario {
+    gap: 40px;
+  }
+
+  .acoes {
+    flex-direction: column-reverse;
+  }
+
+  .botao {
+    width: 100%;
+  }
+}
