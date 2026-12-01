@@ -1,94 +1,98 @@
-# Desafio 2 — Formulário de Inscrição | Programa Trilhas Inova
+<div align="center">
+  <img src="assets/ilustracao.svg" width="240" alt="Ilustração de estudante do Programa Trilhas Inova">
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+  <h1>Formulário de Inscrição</h1>
+  <p><strong>Programa Trilhas Inova · Desafio 02</strong></p>
+  <p>Uma interface de inscrição responsiva, intuitiva e com validação de dados.</p>
 
-## Sobre o projeto
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
 
-Este projeto foi desenvolvido em dupla como parte do segundo desafio do **Programa Trilhas Inova**. O objetivo foi desenvolver uma interface de inscrição responsiva, utilizando HTML, CSS e JavaScript puro, colocando em prática os conhecimentos de desenvolvimento front-end e trabalho colaborativo.
+  <br>
+  <img src="https://img.shields.io/badge/Programa-Trilhas%20Inova-2135A6?style=flat-square" alt="Programa Trilhas Inova">
+  <img src="https://img.shields.io/badge/Desafio-02-F3541C?style=flat-square" alt="Desafio 02">
+  <img src="https://img.shields.io/badge/Desenvolvimento-Em%20dupla-2135A6?style=flat-square" alt="Desenvolvimento em dupla">
 
-A aplicação permite preencher informações do participante, aplicar máscaras de CPF e telefone e validar os dados diretamente no navegador. A interface utiliza a identidade visual do Programa Trilhas Inova e segue os estilos do protótipo de referência no Figma, conforme indicado no código CSS.
+  <p>
+    <a href="#sobre">Sobre</a> ·
+    <a href="#funcionalidades">Funcionalidades</a> ·
+    <a href="#tecnologias">Tecnologias</a> ·
+    <a href="#como-executar">Como executar</a>
+  </p>
+</div>
+
+---
+
+## Sobre
+
+Este projeto foi desenvolvido em dupla como parte do **segundo desafio do Programa Trilhas Inova**, com o objetivo de aplicar conhecimentos de desenvolvimento front-end na construção de um formulário de inscrição.
+
+A aplicação segue a identidade visual do programa e o guia de estilos de referência do Figma, combinando responsividade, validação de dados e feedback visual para proporcionar uma experiência de preenchimento mais clara e intuitiva.
+
+Além dos conhecimentos técnicos, o desafio permitiu exercitar a colaboração e o trabalho em equipe.
 
 ## Funcionalidades
 
-- Formulário com nome completo, data de nascimento, CPF, sexo, e-mail e telefone.
-- Máscaras automáticas para CPF e telefone durante a digitação.
+- Formulário de inscrição com informações do participante.
+- Máscaras automáticas para CPF e telefone.
 - Validação de nome completo, CPF, e-mail e telefone.
-- Verificação dos dois dígitos verificadores do CPF.
-- Mensagens de erro individuais e destaque visual dos campos inválidos.
-- Revalidação de campos com erro durante a digitação.
-- Validação de campos preenchidos ao perderem o foco.
-- Foco automático no primeiro campo inválido ao tentar enviar o formulário.
-- Mensagem de confirmação após a validação dos quatro campos.
-- Botão de cancelamento que limpa os campos e as mensagens.
-- Interface responsiva para computadores, tablets e celulares.
-- Recursos de acessibilidade, como rótulos associados aos campos, indicadores de foco e mensagens com atributos ARIA.
+- Verificação dos dígitos verificadores do CPF.
+- Mensagens de erro personalizadas e destaque dos campos inválidos.
+- Validação durante a interação com os campos e no envio do formulário.
+- Foco automático no primeiro campo inválido.
+- Feedback de confirmação e opção para limpar o formulário.
+- Layout responsivo e recursos de acessibilidade.
 
-## Tecnologias utilizadas
+### Validação de dados
 
-| Tecnologia | Finalidade |
-| --- | --- |
-| HTML5 | Estrutura semântica da página e do formulário. |
-| CSS3 | Estilização, responsividade, Flexbox, Grid e estados visuais. |
-| JavaScript | Manipulação do DOM, eventos, máscaras e validação dos campos. |
-| SVG | Ilustração, logotipo e favicon. |
-| Poppins | Tipografia armazenada localmente em formato WOFF2. |
+| Campo | Critérios de validação |
+| :--- | :--- |
+| **Nome completo** | Nome e sobrenome, com letras, espaços e apóstrofos. |
+| **CPF** | 11 dígitos, sem sequências repetidas e com dígitos verificadores válidos. |
+| **E-mail** | Formato de endereço eletrônico válido segundo a regra local. |
+| **Telefone** | 10 dígitos para fixo ou 11 para celular, com 9 após o DDD. |
 
-O projeto não utiliza frameworks, bibliotecas JavaScript externas ou gerenciadores de dependências.
+As máscaras são aplicadas automaticamente durante a digitação: `000.000.000-00` para CPF e `(00) 00000-0000` ou `(00) 0000-0000` para telefone.
 
-## Regras de validação
+## Tecnologias
 
-| Campo | Regras implementadas |
-| --- | --- |
-| Nome completo | Obrigatório, pelo menos dois nomes, com letras, espaços e apóstrofos. |
-| CPF | Obrigatório, 11 dígitos, sem sequências de números idênticos e com dígitos verificadores válidos. |
-| E-mail | Obrigatório e com formato básico válido. |
-| Telefone | Obrigatório, com DDD e 10 dígitos para telefone fixo ou 11 dígitos para celular, começando com 9 após o DDD. |
+| Tecnologia | Aplicação no projeto |
+| :--- | :--- |
+| **HTML5** | Estrutura semântica e campos do formulário. |
+| **CSS3** | Estilização, responsividade, Flexbox e Grid. |
+| **JavaScript** | Manipulação do DOM, eventos, máscaras e validações. |
+| **SVG** | Ilustração, logotipo e favicon. |
+| **Poppins** | Tipografia local da interface. |
 
-### Máscaras de entrada
+O projeto foi desenvolvido com tecnologias web nativas, sem frameworks ou dependências externas de execução.
 
-- CPF: `000.000.000-00`
-- Telefone fixo: `(00) 0000-0000`
-- Celular: `(00) 00000-0000`
+## Como executar
 
-## Como executar o projeto
+1. Baixe o repositório pelo GitHub em **Code → Download ZIP**, ou utilize uma cópia local do projeto.
+2. Extraia os arquivos, caso tenha baixado o ZIP.
+3. Abra o arquivo `index.html` em seu navegador.
 
-### Pré-requisitos
+> Não é necessário instalar dependências, utilizar npm ou configurar um servidor. Se preferir, execute o projeto com a extensão **Live Server** no Visual Studio Code.
 
-- Um navegador atualizado.
-- Um editor de código, como o Visual Studio Code, caso deseje modificar o projeto.
+### Como testar
 
-### Execução direta
+Experimente enviar o formulário vazio, digitar dados fictícios com formatos incorretos, corrigir os campos e utilizar o botão **Cancelar**. Redimensione a janela para conferir o comportamento responsivo.
 
-1. Baixe e extraia os arquivos do projeto.
-2. Abra a pasta `desafio2-main`.
-3. Abra o arquivo `index.html` no navegador.
+## Escopo do projeto
 
-Não é necessário instalar dependências ou configurar um servidor para utilizar a aplicação.
+A aplicação funciona exclusivamente no front-end. A confirmação exibida representa a validação local dos quatro campos implementados e não o registro efetivo de uma inscrição. Não há integração com back-end ou banco de dados.
 
-### Execução com Live Server (opcional)
-
-1. Abra a pasta do projeto no Visual Studio Code.
-2. Instale a extensão **Live Server**, caso ainda não esteja instalada.
-3. Clique com o botão direito sobre `index.html`.
-4. Selecione **Open with Live Server**.
-
-## Como testar
-
-1. Clique em **Fazer inscrição** sem preencher os campos para visualizar as mensagens de erro.
-2. Preencha os quatro campos validados com dados fictícios adequados e verifique a aplicação das máscaras.
-3. Insira um CPF com dígitos verificadores incorretos ou um e-mail sem formato válido para verificar os avisos.
-4. Corrija os dados e clique novamente em **Fazer inscrição** para visualizar a mensagem de sucesso.
-5. Clique em **Cancelar** para limpar o formulário.
-6. Redimensione a janela do navegador para verificar a responsividade.
-
-## Limitações atuais
-
-O projeto funciona exclusivamente no front-end. A mensagem de sucesso indica apenas que os quatro campos validados passaram nas regras locais; nenhuma inscrição é enviada, armazenada ou registrada em um banco de dados.
-
-A data de nascimento, o campo sexo e o aceite dos termos ainda não são verificados pela rotina JavaScript de envio. Os links de Termos e Condições e Política de Privacidade são demonstrativos. A validação de CPF, e-mail e telefone não confirma a existência ou titularidade desses dados.
+A data de nascimento, o sexo e o aceite dos termos ainda não fazem parte da rotina JavaScript de validação do envio. Os links legais são demonstrativos, e a validação não confirma a existência ou titularidade dos dados.
 
 ## Licença
 
-A fonte Poppins é distribuída sob a SIL Open Font License 1.1, disponível em [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt). Não foi identificada uma licença geral para o projeto no código original.
+A fonte Poppins é distribuída sob a [SIL Open Font License 1.1](assets/fonts/OFL.txt). O projeto não possui uma licença geral identificada no repositório fornecido.
+
+---
+
+<div align="center">
+  <strong>Desenvolvido em dupla para o Programa Trilhas Inova.</strong>
+  <br>
+  <sub>Desafio 02 · Desenvolvimento Front-end</sub>
+</div>
