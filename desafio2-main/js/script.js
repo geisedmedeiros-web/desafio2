@@ -1,6 +1,7 @@
+
 /* =========================================================
    Desafio 2 - Formulário com validação
-   Campos validados: Nome completo, CPF, E-mail e Telefone
+   Campos validados: Nome completo, CPF, E-mail, Confirmação de e-mail e Telefone
    ========================================================= */
 
 const formulario = document.getElementById("form-inscricao");
@@ -72,6 +73,18 @@ const regras = {
     if (email === "") return "Preencha o seu e-mail";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       return "Insira um e-mail válido";
+    }
+    return "";
+  },
+
+  // Os dois e-mails precisam coincidir para evitar erros de digitação.
+  "confirmar-email"(valor) {
+    const confirmacao = valor.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if (confirmacao === "") return "Confirme o seu e-mail";
+    if (confirmacao.toLowerCase() !== email.toLowerCase()) {
+      return "Os e-mails não coincidem";
     }
     return "";
   },
@@ -159,6 +172,14 @@ camposValidados.forEach((campo) => {
     if (campo.getAttribute("aria-invalid") === "true") {
       validarCampo(campo);
     }
+    // Se o e-mail principal mudar, confira novamente a confirmação.
+    if (campo.id === "email") {
+      const confirmarEmail = document.getElementById("confirmar-email");
+      if (confirmarEmail.value.trim() !== "") {
+        validarCampo(confirmarEmail);
+      }
+    }
+
     mensagemFormulario.hidden = true;
   });
 
