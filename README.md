@@ -1,10 +1,7 @@
 <div align="center">
-<<<<<<< HEAD
   <h1>Formulário de Inscrição</h1>
 =======
 
- 
->>>>>>> 233350379aa8d82c777a212c9b5fc852b83bdc6d
   <p><strong>Programa Trilhas Inova · Desafio 02</strong></p>
   <p>Uma interface de inscrição responsiva, intuitiva e com validação de dados.</p>
 
